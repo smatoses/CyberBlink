@@ -1,50 +1,103 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 0.0.0 -> 1.0.0
+Modified principles:
+- Template Principle 1 -> I. Security and Privacy by Default
+- Template Principle 2 -> II. Hexagonal Clean Architecture
+- Template Principle 3 -> III. Test-First Delivery (Non-Negotiable)
+- Template Principle 4 -> IV. Approved Technology Stack Only
+- Template Principle 5 -> V. Branch and Delivery Hygiene
+Added sections:
+- Product Constraints
+- Delivery Workflow
+Removed sections:
+- None
+Templates requiring updates:
+- ✅ d:\Proyectos\CyberBlink\cyberblink\.specify\templates\plan-template.md
+- ✅ d:\Proyectos\CyberBlink\cyberblink\.specify\templates\spec-template.md
+- ✅ d:\Proyectos\CyberBlink\cyberblink\.specify\templates\tasks-template.md
+- ✅ d:\Proyectos\CyberBlink\cyberblink\.github\agents\speckit.tasks.agent.md
+- ⚠ pending d:\Proyectos\CyberBlink\cyberblink\.specify\templates\commands\*.md (directory not present)
+Follow-up TODOs:
+- None
+-->
+
+# CyberBlink Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security and Privacy by Default
+CyberBlink MUST treat every payload as sensitive from creation through destruction.
+Content MUST be encrypted while stored or processed by the service, decryption MUST only be
+possible for the intended addressee through the authorized access link, and every feature that
+touches content lifecycle MUST define how one-time access and post-access destruction are
+enforced. Rationale: the product promise is confidential, self-destructing sharing, so security
+failures are product failures.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Hexagonal Clean Architecture
+All medium and major changes MUST preserve hexagonal clean architecture boundaries.
+Domain rules and use cases MUST remain framework-independent, adapters MUST isolate HTTP,
+persistence, cryptography, and UI concerns, and dependencies MUST point inward toward the
+domain. Features that bypass ports and adapters or mix business rules into controllers,
+entities, repositories, or frontend components MUST be rejected unless the constitution is
+amended first. Rationale: CyberBlink needs replaceable infrastructure and testable domain
+behavior around encryption and destruction policies.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Delivery (Non-Negotiable)
+TDD is mandatory for every bugfix and every medium or major change. Work MUST begin with a
+test that reproduces the defect or captures the desired behavior, that test MUST fail before
+implementation, and only then may production code be added to make the test pass. Small,
+purely mechanical edits MAY skip new tests only when they do not change behavior; that
+exception MUST be justified in the plan or task notes. Rationale: the application combines
+security-sensitive logic with destructive behavior, so regression risk must be surfaced before
+implementation.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Approved Technology Stack Only
+CyberBlink frontend work MUST use Vue.js with Vite and Tailwind CSS. Backend work MUST use
+Java 25, Spring Boot 4.x, JPA for database access, and BouncyCastle for cryptographic
+operations. Equivalent replacements, parallel frameworks, or architecture drift MUST not be
+introduced without an explicit constitution amendment. Rationale: stack standardization reduces
+integration risk and keeps planning, onboarding, and maintenance coherent.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Branch and Delivery Hygiene
+No new feature may start until the current branch state is pushed, and every new feature MUST
+be developed on its own feature branch. Plans, tasks, and reviews MUST verify branch isolation
+before implementation begins. Work started directly on shared branches or on top of unpushed
+local-only state is non-compliant. Rationale: feature isolation is required to keep the
+specification workflow auditable and to prevent hidden divergence during rapid iteration.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Product Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- CyberBlink exists to share content that self-destructs after the recipient accesses it.
+- Specifications and plans MUST explicitly identify the content lifecycle, one-time access
+	behavior, destruction trigger, and failure handling for replay attempts, expired links,
+	invalid recipients, and cryptographic errors.
+- Backend planning MUST treat encryption, key handling, and destruction semantics as first-class
+	requirements rather than incidental implementation details.
+- When a feature spans UI and API, the preferred project structure is `frontend/` for the
+	Vue/Vite/Tailwind application and `backend/` for the Java/Spring Boot application, with ports
+	and adapters kept explicit in the backend.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Delivery Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every plan MUST include a Constitution Check that verifies stack compliance, hexagonal
+	boundaries, TDD scope, and branch hygiene before research or design proceed.
+- Every specification MUST capture security-sensitive edge cases around unauthorized access,
+	replay, expiration, destruction timing, and decryptability.
+- Every task list for applicable work MUST include test tasks that are executed before
+	implementation tasks and MUST make architecture work visible when new adapters, ports, or
+	use cases are introduced.
+- Reviews and implementation checkpoints MUST reject work that adds behavior before failing tests
+	exist or that introduces framework coupling inside the domain.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting local conventions for CyberBlink. Amendments require a
+documented update to `.specify/memory/constitution.md`, an explanation of the impact on existing
+templates or workflows, and a semantic version update using these rules: MAJOR for incompatible
+principle changes or removals, MINOR for new principles or materially expanded governance,
+PATCH for wording-only clarifications. Compliance reviews MUST happen during planning, task
+generation, implementation, and review. Any deviation from a MUST statement is a blocking issue
+until corrected or the constitution is explicitly amended.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-03-31

@@ -74,6 +74,9 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What happens when an access link is replayed after successful viewing?
+- How does the system handle decryption attempts by anyone other than the intended addressee?
+- What happens when destruction succeeds but client acknowledgement fails?
 
 ## Requirements *(mandatory)*
 
@@ -89,6 +92,16 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+### Constitutional Constraints
+
+- The specification MUST remain implementation-agnostic while still stating when TDD is required
+  by the constitution and what user-visible behavior the initial failing tests must cover.
+- If the feature affects content access, encryption, recipient validation, or destruction,
+  requirements MUST explicitly cover unauthorized access, replay attempts, expiration, and
+  destruction outcomes.
+- If the feature spans UI and API, the spec MUST state both frontend and backend responsibilities
+  so downstream planning can keep the approved stack and architecture boundaries intact.
 
 *Example of marking unclear requirements:*
 
@@ -126,3 +139,8 @@
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+
+## Out of Scope
+
+- [Explicitly list non-goals so feature branches remain isolated and scope does not expand
+  beyond the approved work]

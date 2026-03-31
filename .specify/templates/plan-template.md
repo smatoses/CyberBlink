@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- `Stack compliance`: Frontend changes use Vue.js + Vite + Tailwind CSS; backend changes use
+  Java 25 + Spring Boot 4.x + JPA + BouncyCastle.
+- `Architecture compliance`: Domain logic is isolated behind hexagonal ports and adapters; no
+  framework or persistence leakage into the domain.
+- `TDD compliance`: For every bugfix and every medium or major change, failing tests are defined
+  before implementation tasks begin.
+- `Security lifecycle compliance`: The feature defines content encryption, addressee-only
+  decryption, one-time access behavior, and destruction/replay handling.
+- `Branch hygiene`: Work starts on a dedicated feature branch and the originating branch state
+  was pushed before feature work began.
 
 ## Project Structure
 
@@ -68,18 +77,20 @@ tests/
 ├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [REMOVE IF UNUSED] Option 2: Web application (DEFAULT when UI + API are both in scope)
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
+│   ├── domain/
+│   ├── application/
+│   ├── adapters/
+│   └── config/
 └── tests/
 
 frontend/
 ├── src/
+│   ├── app/
+│   ├── features/
 │   ├── components/
-│   ├── pages/
 │   └── services/
 └── tests/
 
@@ -93,6 +104,9 @@ ios/ or android/
 
 **Structure Decision**: [Document the selected structure and reference the real
 directories captured above]
+
+**TDD Evidence Plan**: [Identify which tests are written first, where they live, and what must
+fail before implementation starts]
 
 ## Complexity Tracking
 

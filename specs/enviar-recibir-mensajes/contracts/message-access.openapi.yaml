@@ -1,0 +1,196 @@
+openapi: 3.1.0
+info:
+  title: CyberBlink Message Access API
+  version: 0.1.0
+  summary: API contract for one-time encrypted message creation, delivery preparation, acknowledgement, and sender status lookup.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/messages:
+    post:
+      summary: Create a one-time message
+      description: Accepts the sender payload, streams it through the encryption edge, stores the encrypted file, and returns both recipient and sender links.
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+              minLength: 1
+              maxLength: 64000
+      responses:
+        '201':
+          description: Message stored and links issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateMessageResponse'
+        '400':
+          description: Validation failed
+  /api/access/{locator}:
+    get:
+      summary: Read warning metadata for recipient link
+      parameters:
+        - $ref: '#/components/parameters/Locator'
+      responses:
+        '200':
+          description: Warning content for a pending message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessWarningResponse'
+        '404':
+          description: Link not found or already consumed
+  /api/access/{locator}/prepare:
+    post:
+      summary: Prepare one-time delivery after recipient acceptance
+      parameters:
+        - $ref: '#/components/parameters/Locator'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepareDeliveryRequest'
+      responses:
+        '200':
+          description: Encrypted envelope ready for client-side decryption
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrepareDeliveryResponse'
+        '403':
+          description: Invalid access key material
+        '404':
+          description: Link not found or already consumed
+        '409':
+          description: Delivery already in progress
+  /api/access/{locator}/ack:
+    post:
+      summary: Confirm client-side receipt and trigger destruction
+      parameters:
+        - $ref: '#/components/parameters/Locator'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AckDeliveryRequest'
+      responses:
+        '204':
+          description: ACK accepted and content destroyed
+        '404':
+          description: Delivery session not found
+        '409':
+          description: ACK invalid or already used
+  /api/messages/status/{statusToken}:
+    get:
+      summary: Read sender-facing message status without authentication
+      parameters:
+        - name: statusToken
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current sender-visible state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageStatusResponse'
+        '404':
+          description: Unknown status token
+components:
+  parameters:
+    Locator:
+      name: locator
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    CreateMessageResponse:
+      type: object
+      required: [messageId, accessUrl, statusUrl, status]
+      properties:
+        messageId:
+          type: string
+          format: uuid
+        accessUrl:
+          type: string
+          description: Recipient link. The decryption material is expected to live in the URL fragment handled client-side.
+        statusUrl:
+          type: string
+        status:
+          type: string
+          enum: [PENDING]
+    AccessWarningResponse:
+      type: object
+      required: [status, warning, canCancel, canAccept]
+      properties:
+        status:
+          type: string
+          enum: [PENDING]
+        warning:
+          type: string
+        canCancel:
+          type: boolean
+        canAccept:
+          type: boolean
+    PrepareDeliveryRequest:
+      type: object
+      required: [accessKey]
+      properties:
+        accessKey:
+          type: string
+          description: Client-side key material extracted from the access URL fragment.
+    PrepareDeliveryResponse:
+      type: object
+      required: [deliveryId, ackToken, envelope]
+      properties:
+        deliveryId:
+          type: string
+          format: uuid
+        ackToken:
+          type: string
+        envelope:
+          $ref: '#/components/schemas/CipherEnvelope'
+    CipherEnvelope:
+      type: object
+      required: [formatVersion, algorithm, ciphertextBase64, ivBase64]
+      properties:
+        formatVersion:
+          type: string
+        algorithm:
+          type: string
+        ciphertextBase64:
+          type: string
+        ivBase64:
+          type: string
+        aadBase64:
+          type: string
+    AckDeliveryRequest:
+      type: object
+      required: [deliveryId, ackToken]
+      properties:
+        deliveryId:
+          type: string
+          format: uuid
+        ackToken:
+          type: string
+    MessageStatusResponse:
+      type: object
+      required: [status, createdAt]
+      properties:
+        status:
+          type: string
+          enum: [PENDING, CONSUMED, ERROR]
+        createdAt:
+          type: string
+          format: date-time
+        consumedAt:
+          type: string
+          format: date-time
+        errorCode:
+          type: string

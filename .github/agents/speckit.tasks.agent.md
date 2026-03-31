@@ -127,11 +127,18 @@ Context for task generation: $ARGUMENTS
 
 The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
 
+Constitution override for CyberBlink: tests are not optional for bugfixes or medium/major work.
+When the constitution mandates TDD, generate explicit failing-test tasks before implementation
+tasks and make hexagonal architecture work visible when ports, adapters, or use cases change.
+
 ## Task Generation Rules
 
 **CRITICAL**: Tasks MUST be organized by user story to enable independent implementation and testing.
 
-**Tests are OPTIONAL**: Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach.
+**Tests are REQUIRED when mandated by the constitution or specification**: For CyberBlink, this
+means every bugfix and every medium or major change must include test tasks before
+implementation. Only narrowly scoped, non-behavioral edits may omit new tests, and that choice
+must be justified.
 
 ### Checklist Format (REQUIRED)
 
