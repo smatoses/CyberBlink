@@ -31,4 +31,4 @@
 
 ## Notes
 
-- The spec currently contains a [NEEDS CLARIFICATION] marker relating to delivery confirmation policy. This must be resolved before `/speckit.plan`.
+- All clarification markers have been resolved in the current specification revision.
