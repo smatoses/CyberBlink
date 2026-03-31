@@ -120,13 +120,14 @@
 
 - [ ] T042 [P] Add Cypress end-to-end lifecycle coverage in webapp/cypress/e2e/message-lifecycle.cy.ts
 - [ ] T043 [P] Add hexagonal and plaintext-boundary regression tests in src/test/java/com/indenova/esigna/cyberblink/architecture/MessageModuleArchitectureTest.java
-- [ ] T044 [P] Add failing integration test for destruction-failure retry and audit recovery in src/test/java/com/indenova/esigna/cyberblink/integration/message/RetryFailedDestructionFlowTest.java
-- [ ] T045 [P] Add failing sender-status freshness test for the 30-second target in webapp/src/features/messages/status/MessageStatusPolling.spec.ts
-- [ ] T046 Implement retry failed-destruction use case in src/main/java/com/indenova/esigna/cyberblink/application/message/RetryFailedDestructionUseCase.java
-- [ ] T047 [P] Implement operational retry HTTP adapter for failed destruction in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/DestructionRecoveryController.java
-- [ ] T048 [P] Implement sender status polling and freshness behavior in webapp/src/features/messages/status/useMessageStatus.ts
-- [ ] T049 Update verification steps and branch-gate notes in specs/enviar-recibir-mensajes/quickstart.md
-- [ ] T050 Update operational recovery and replay-handling notes in HELP.md
+- [ ] T044 [P] Add failing integration test proving `AccessLink` remains valid until consumption and does not expire by elapsed time alone in src/test/java/com/indenova/esigna/cyberblink/integration/message/AccessLinkNonExpiryTest.java
+- [ ] T045 [P] Add failing integration test for destruction-failure retry and audit recovery in src/test/java/com/indenova/esigna/cyberblink/integration/message/RetryFailedDestructionFlowTest.java
+- [ ] T046 [P] Add failing sender-status freshness test for the 30-second target in webapp/src/features/messages/status/MessageStatusPolling.spec.ts
+- [ ] T047 Implement retry failed-destruction use case in src/main/java/com/indenova/esigna/cyberblink/application/message/RetryFailedDestructionUseCase.java
+- [ ] T048 [P] Implement operational retry HTTP adapter for failed destruction in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/DestructionRecoveryController.java
+- [ ] T049 [P] Implement sender status polling and freshness behavior in webapp/src/features/messages/status/useMessageStatus.ts
+- [ ] T050 Update verification steps and branch-gate notes in specs/enviar-recibir-mensajes/quickstart.md
+- [ ] T051 Update operational recovery and replay-handling notes in HELP.md
 
 ---
 

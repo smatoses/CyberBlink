@@ -27,7 +27,7 @@ Construir un flujo de mensajería efímera de un solo uso con backend Spring Boo
 - `Architecture compliance`: PASS. Se planifica separar dominio, casos de uso, puertos y adaptadores; HTTP, cifrado, JPA y filesystem permanecen fuera del dominio.
 - `TDD compliance`: PASS. La implementación se desglosará empezando por pruebas fallidas en backend (dominio, adapters e integración) y frontend (Vitest/E2E).
 - `Security lifecycle compliance`: PASS. Se cubren cifrado en borde, descifrado solo en cliente, acceso único, replay, ACK y destrucción.
-- `Branch hygiene`: PARTIAL. El trabajo ya está en una rama dedicada (`enviar-recibir-mensajes`), pero la rama todavía debe publicarse al remoto antes de implementar para cumplir la constitución por completo.
+- `Branch hygiene`: PASS. El trabajo está en una rama dedicada (`enviar-recibir-mensajes`) y la rama ya está publicada en el remoto.
 
 ## Project Structure
 
@@ -105,10 +105,8 @@ webapp/
 - `Architecture compliance`: PASS.
 - `TDD compliance`: PASS.
 - `Security lifecycle compliance`: PASS.
-- `Branch hygiene`: PARTIAL hasta publicar la rama dedicada en el remoto.
+- `Branch hygiene`: PASS.
 
 ## Complexity Tracking
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| Rama local aún no publicada | El remoto se configuró después de crear la rama y aún falta `push -u` | No hay forma de cumplir completamente la higiene de rama sin publicar la rama antes de implementar |
+Sin desviaciones activas respecto a la constitución.

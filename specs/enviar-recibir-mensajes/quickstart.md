@@ -2,7 +2,7 @@
 
 ## 1. Prerrequisito de gobernanza
 
-La rama dedicada `enviar-recibir-mensajes` ya existe. Antes de implementar, publícala en el remoto para cumplir completamente la constitución.
+La rama dedicada `enviar-recibir-mensajes` ya existe y está publicada en el remoto, por lo que el prerrequisito de gobernanza ya está cumplido.
 
 ## 2. Backend Spring Boot
 
