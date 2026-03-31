@@ -9,12 +9,14 @@ La rama dedicada `enviar-recibir-mensajes` ya existe y está publicada en el rem
 - Mantener el módulo Maven actual.
 - Añadir la configuración de almacenamiento base `./contents` y asegurar la creación automática de subcarpetas `YYYY/MM/DD`.
 - Añadir BouncyCastle al backend si todavía no está presente en `pom.xml`.
+- Asegurar que el proyecto usa `spring-boot-starter-test` y `spring-boot-starter-webmvc-test` para los slices MVC de Spring Boot 4.
 
 ### Backend test strategy
 
 - JUnit Jupiter para reglas de dominio y casos de uso.
 - `@DataJpaTest` para persistencia de `MessageRecord`, `DeliverySession` y `AuditEvent`.
 - `@WebMvcTest` o integración completa para filtros, controllers y flujo `prepare + ack`.
+- La verificación final debe cubrir `prepare + ack`, recuperación de destrucción fallida y reintentos del enlace de acceso sin expiración temporal.
 
 ## 3. Frontend Vue/Vite/Tailwind
 
@@ -45,6 +47,8 @@ La rama dedicada `enviar-recibir-mensajes` ya existe y está publicada en el rem
 3. El destinatario abre el `accessUrl`, ve la advertencia y decide `Cancelar` o `Aceptar`.
 4. Si acepta, la app cliente solicita `prepare`, recibe el sobre cifrado, descifra localmente y muestra el mensaje.
 5. La app envía `ACK`; el backend borra el archivo y marca el mensaje como `CONSUMED`.
+6. El remitente puede revisar el estado con el `statusUrl` mientras el mensaje siga pendiente o ya consumido.
+7. Si el borrado falla temporalmente, el backend permite reintentar la destrucción sin exponer el contenido en claro.
 
 ## 5. Directorios de contenido
 
@@ -58,6 +62,10 @@ Ejemplo de ruta final:
 
 ```powershell
 ./mvnw test
+```
+
+```powershell
+./mvnw.cmd -Dtest=PrepareAndAckMessageFlowTest,RetryFailedDestructionFlowTest,AccessLinkNonExpiryTest test
 ```
 
 ```powershell
