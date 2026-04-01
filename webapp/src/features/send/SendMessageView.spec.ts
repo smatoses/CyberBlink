@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import SendMessageView from './SendMessageView.vue'
 import * as messageApi from '@/services/messageApi'
-import { __resetThemeForTests, useTheme } from '@/app/theme/useTheme'
 
 vi.mock('@/services/messageApi')
 
@@ -12,35 +11,12 @@ describe('SendMessageView', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     localStorage.removeItem('cyberblink-theme')
-    __resetThemeForTests()
   })
 
   it('renders a textarea and a send button', () => {
     const wrapper = mount(SendMessageView)
     expect(wrapper.find('textarea').exists()).toBe(true)
     expect(wrapper.find('button[type="submit"]').exists()).toBe(true)
-  })
-
-  it('uses the light and dark logo assets for the active theme', () => {
-    const lightWrapper = mount(SendMessageView)
-    expect(lightWrapper.find('img').attributes('src')).toContain('logo_clear.png')
-
-    __resetThemeForTests()
-    localStorage.setItem('cyberblink-theme', 'dark')
-    const darkWrapper = mount(SendMessageView)
-    expect(darkWrapper.find('img').attributes('src')).toContain('logo_dark.png')
-  })
-
-  it('updates the logo when the theme changes after mount', async () => {
-    const wrapper = mount(SendMessageView)
-    const { toggleTheme } = useTheme()
-
-    expect(wrapper.find('img').attributes('src')).toContain('logo_clear.png')
-
-    toggleTheme()
-    await wrapper.vm.$nextTick()
-
-    expect(wrapper.find('img').attributes('src')).toContain('logo_dark.png')
   })
 
   it('send button is disabled when textarea is empty', () => {

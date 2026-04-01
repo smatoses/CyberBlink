@@ -16,21 +16,18 @@
       </div>
 
       <template v-else>
-        <div class="warning-box">
+        <div v-if="!accepted" class="warning-box">
           <div class="status-pill">{{ warning?.status ?? 'PENDING' }}</div>
           <p>{{ warning?.warning }}</p>
         </div>
 
-        <div class="action-row">
-          <button class="btn-secondary" type="button" @click="cancel" :disabled="loading || accepted">
-            Cancelar
-          </button>
+        <div v-if="!accepted" class="action-row">
           <button class="btn-primary" type="button" @click="acceptAndReveal" :disabled="!canAccept">
             {{ loading ? 'Abriendo…' : 'Aceptar y descifrar' }}
           </button>
         </div>
 
-        <p class="helper-text">
+        <p v-if="!accepted" class="helper-text">
           {{ cancelled ? 'Has cancelado sin consumir el mensaje. Puedes volver a abrir el enlace cuando quieras.' : 'No se envía nada al servidor hasta que aceptes.' }}
         </p>
 
@@ -63,6 +60,5 @@ const {
   accepted,
   canAccept,
   acceptAndReveal,
-  cancel,
 } = useMessageAccess(locator)
 </script>

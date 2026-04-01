@@ -1,12 +1,5 @@
 <template>
   <div class="app-container">
-    <div class="app-logo">
-      <img
-        :src="logoSrc"
-        alt="CyberBlink"
-      />
-    </div>
-
     <div class="card">
       <form @submit.prevent="handleSubmit">
         <textarea
@@ -45,14 +38,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useTheme } from '@/app/theme/useTheme'
+import { ref } from 'vue'
 import { createMessage, type CreateMessageResponse } from '@/services/messageApi'
-
-const { theme } = useTheme()
-const logoSrc = computed(() =>
-  theme.value === 'light' ? '/resources/img/logo_clear.png' : '/resources/img/logo_dark.png'
-)
 
 const text = ref('')
 const loading = ref(false)
