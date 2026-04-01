@@ -3,7 +3,6 @@ import {
   acknowledgeMessageDelivery,
   getAccessWarning,
   prepareMessageDelivery,
-  type PrepareDeliveryResponse,
   type AccessWarningResponse,
 } from '@/services/messageApi'
 import { decryptEnvelope } from '@/features/access/cipher'

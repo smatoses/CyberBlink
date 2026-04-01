@@ -50,17 +50,17 @@
 
 ### Tests for User Story 1
 
-- [ ] T018 [P] [US1] Add failing contract test for `POST /api/messages` in src/test/java/com/indenova/esigna/cyberblink/adapters/inbound/http/CreateMessageControllerTest.java
-- [ ] T019 [P] [US1] Add failing use-case test for access and status link issuance in src/test/java/com/indenova/esigna/cyberblink/application/message/CreateMessageUseCaseTest.java
-- [ ] T020 [P] [US1] Add failing sender composer UI test in webapp/src/features/messages/send/SendMessageView.spec.ts
+- [X] T018 [P] [US1] Add failing contract test for `POST /api/messages` in src/test/java/com/indenova/esigna/cyberblink/adapters/inbound/http/CreateMessageControllerTest.java
+- [X] T019 [P] [US1] Add failing use-case test for access and status link issuance in src/test/java/com/indenova/esigna/cyberblink/application/message/CreateMessageUseCaseTest.java
+- [X] T020 [P] [US1] Add failing sender composer UI test in webapp/src/features/messages/send/SendMessageView.spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T021 [US1] Implement message creation use case in src/main/java/com/indenova/esigna/cyberblink/application/message/CreateMessageUseCase.java
-- [ ] T022 [P] [US1] Implement `POST /api/messages` HTTP adapter in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/CreateMessageController.java
-- [ ] T023 [P] [US1] Implement sender API client for creation responses in webapp/src/services/messageApi.ts
-- [ ] T024 [US1] Implement centered sender composer view with themed logos in webapp/src/features/messages/send/SendMessageView.vue
-- [ ] T025 [US1] Wire sender startup route and app bootstrap in webapp/src/main.ts
+- [X] T021 [US1] Implement message creation use case in src/main/java/com/indenova/esigna/cyberblink/application/message/CreateMessageUseCase.java
+- [X] T022 [P] [US1] Implement `POST /api/messages` HTTP adapter in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/CreateMessageController.java
+- [X] T023 [P] [US1] Implement sender API client for creation responses in webapp/src/services/messageApi.ts
+- [X] T024 [US1] Implement centered sender composer view with themed logos in webapp/src/features/messages/send/SendMessageView.vue
+- [X] T025 [US1] Wire sender startup route and app bootstrap in webapp/src/main.ts
 
 **Checkpoint**: User Story 1 is functional when a sender can create a message and receive both links without plaintext leaking into backend layers.
 
@@ -75,17 +75,17 @@
 ### Tests for User Story 2
 
 - [X] T026 [P] [US2] Add failing contract tests for warning, prepare, and ACK endpoints in src/test/java/com/indenova/esigna/cyberblink/adapters/inbound/http/MessageAccessControllerTest.java
-- [ ] T027 [P] [US2] Add failing integration test for prepare/ACK replay handling in src/test/java/com/indenova/esigna/cyberblink/integration/message/PrepareAndAckMessageFlowTest.java
-- [ ] T028 [P] [US2] Add failing recipient flow UI test in webapp/src/features/messages/access/MessageAccessView.spec.ts
+- [X] T027 [P] [US2] Add failing integration test for prepare/ACK replay handling in src/test/java/com/indenova/esigna/cyberblink/integration/message/PrepareAndAckMessageFlowTest.java
+- [X] T028 [P] [US2] Add failing recipient flow UI test in webapp/src/features/messages/access/MessageAccessView.spec.ts
 
 ### Implementation for User Story 2
 
 - [X] T029 [US2] Implement delivery preparation use case in src/main/java/com/indenova/esigna/cyberblink/application/message/PrepareMessageDeliveryUseCase.java
 - [X] T030 [P] [US2] Implement ACK completion use case in src/main/java/com/indenova/esigna/cyberblink/application/message/AcknowledgeMessageDeliveryUseCase.java
 - [X] T031 [P] [US2] Implement warning, prepare, and ACK controller in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/MessageAccessController.java
-- [ ] T032 [P] [US2] Implement delivery session persistence and replay guards in src/main/java/com/indenova/esigna/cyberblink/adapters/outbound/persistence/DeliverySessionEntity.java
-- [ ] T033 [P] [US2] Implement client-side decrypt and ACK hook in webapp/src/features/messages/access/useMessageAccess.ts
-- [ ] T034 [US2] Implement recipient warning and reveal screen in webapp/src/features/messages/access/MessageAccessView.vue
+- [X] T032 [P] [US2] Implement delivery session persistence and replay guards in src/main/java/com/indenova/esigna/cyberblink/adapters/outbound/persistence/DeliverySessionEntity.java
+- [X] T033 [P] [US2] Implement client-side decrypt and ACK hook in webapp/src/features/messages/access/useMessageAccess.ts
+- [X] T034 [US2] Implement recipient warning and reveal screen in webapp/src/features/messages/access/MessageAccessView.vue
 
 **Checkpoint**: User Story 2 is functional when recipient access is one-time, cancel is non-destructive, and replay attempts are blocked after ACK.
 
@@ -101,14 +101,14 @@
 
 - [X] T035 [P] [US3] Add failing contract test for `GET /api/messages/status/{statusToken}` in src/test/java/com/indenova/esigna/cyberblink/adapters/inbound/http/MessageStatusControllerTest.java
 - [X] T036 [P] [US3] Add failing use-case test for sender status projection in src/test/java/com/indenova/esigna/cyberblink/application/message/GetMessageStatusUseCaseTest.java
-- [ ] T037 [P] [US3] Add failing sender status UI test in webapp/src/features/messages/status/MessageStatusView.spec.ts
+- [X] T037 [P] [US3] Add failing sender status UI test in webapp/src/features/messages/status/MessageStatusView.spec.ts
 
 ### Implementation for User Story 3
 
 - [X] T038 [US3] Implement sender status query use case in src/main/java/com/indenova/esigna/cyberblink/application/message/GetMessageStatusUseCase.java
 - [X] T039 [P] [US3] Implement sender status controller in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/MessageStatusController.java
-- [ ] T040 [P] [US3] Implement sender status data hook in webapp/src/features/messages/status/useMessageStatus.ts
-- [ ] T041 [US3] Implement sender status page in webapp/src/features/messages/status/MessageStatusView.vue
+- [X] T040 [P] [US3] Implement sender status data hook in webapp/src/features/messages/status/useMessageStatus.ts
+- [X] T041 [US3] Implement sender status page in webapp/src/features/messages/status/MessageStatusView.vue
 
 **Checkpoint**: User Story 3 is functional when sender status can be checked without exposing recipient access capability.
 
@@ -118,16 +118,16 @@
 
 **Purpose**: Add cross-story verification, guardrails, and documentation.
 
-- [ ] T042 [P] Add Cypress end-to-end lifecycle coverage in webapp/cypress/e2e/message-lifecycle.cy.ts
-- [ ] T043 [P] Add hexagonal and plaintext-boundary regression tests in src/test/java/com/indenova/esigna/cyberblink/architecture/MessageModuleArchitectureTest.java
-- [ ] T044 [P] Add failing integration test proving `AccessLink` remains valid until consumption and does not expire by elapsed time alone in src/test/java/com/indenova/esigna/cyberblink/integration/message/AccessLinkNonExpiryTest.java
-- [ ] T045 [P] Add failing integration test for destruction-failure retry and audit recovery in src/test/java/com/indenova/esigna/cyberblink/integration/message/RetryFailedDestructionFlowTest.java
-- [ ] T046 [P] Add failing sender-status freshness test for the 30-second target in webapp/src/features/messages/status/MessageStatusPolling.spec.ts
+- [X] T042 [P] Add Cypress end-to-end lifecycle coverage in webapp/cypress/e2e/message-lifecycle.cy.ts
+- [X] T043 [P] Add hexagonal and plaintext-boundary regression tests in src/test/java/com/indenova/esigna/cyberblink/architecture/MessageModuleArchitectureTest.java
+- [X] T044 [P] Add failing integration test proving `AccessLink` remains valid until consumption and does not expire by elapsed time alone in src/test/java/com/indenova/esigna/cyberblink/integration/message/AccessLinkNonExpiryTest.java
+- [X] T045 [P] Add failing integration test for destruction-failure retry and audit recovery in src/test/java/com/indenova/esigna/cyberblink/integration/message/RetryFailedDestructionFlowTest.java
+- [X] T046 [P] Add failing sender-status freshness test for the 30-second target in webapp/src/features/messages/status/MessageStatusPolling.spec.ts
 - [X] T047 Implement retry failed-destruction use case in src/main/java/com/indenova/esigna/cyberblink/application/message/RetryFailedDestructionUseCase.java
 - [X] T048 [P] Implement operational retry HTTP adapter for failed destruction in src/main/java/com/indenova/esigna/cyberblink/adapters/inbound/http/DestructionRecoveryController.java
-- [ ] T049 [P] Implement sender status polling and freshness behavior in webapp/src/features/messages/status/useMessageStatus.ts
-- [ ] T050 Update verification steps and branch-gate notes in specs/enviar-recibir-mensajes/quickstart.md
-- [ ] T051 Update operational recovery and replay-handling notes in HELP.md
+- [X] T049 [P] Implement sender status polling and freshness behavior in webapp/src/features/messages/status/useMessageStatus.ts
+- [X] T050 Update verification steps and branch-gate notes in specs/enviar-recibir-mensajes/quickstart.md
+- [X] T051 Update operational recovery and replay-handling notes in HELP.md
 
 ---
 
