@@ -7,6 +7,8 @@ import {
 } from '@/services/messageApi'
 import { decryptEnvelope } from '@/features/access/cipher'
 
+const LINK_NOT_AVAILABLE_MESSAGE = 'Este enlace ya ha sido accedido o es incorrecto.'
+
 export function readAccessKeyFromHash(hash = window.location.hash): string | null {
   const value = new URLSearchParams(hash.replace(/^#/, '')).get('k')
   return value && value.length > 0 ? value : null
@@ -23,13 +25,21 @@ export function useMessageAccess(locator: string) {
 
   const canAccept = computed(() => Boolean(warning.value?.canAccept) && !loading.value && !accepted.value)
 
+  function resolveAccessError(caughtError: unknown, fallbackMessage: string) {
+    if (caughtError instanceof Error && 'status' in caughtError && (caughtError as { status?: unknown }).status === 404) {
+      return LINK_NOT_AVAILABLE_MESSAGE
+    }
+
+    return caughtError instanceof Error ? caughtError.message : fallbackMessage
+  }
+
   async function loadWarning() {
     loading.value = true
     error.value = null
     try {
       warning.value = await getAccessWarning(locator)
     } catch (caughtError) {
-      error.value = caughtError instanceof Error ? caughtError.message : 'No se pudo cargar la advertencia'
+      error.value = resolveAccessError(caughtError, 'No se pudo cargar la advertencia')
     } finally {
       loading.value = false
     }
@@ -49,7 +59,7 @@ export function useMessageAccess(locator: string) {
       await acknowledgeMessageDelivery(locator, prepared.deliveryId, prepared.ackToken)
       accepted.value = true
     } catch (caughtError) {
-      error.value = caughtError instanceof Error ? caughtError.message : 'No se pudo completar la entrega'
+      error.value = resolveAccessError(caughtError, 'No se pudo completar la entrega')
     } finally {
       loading.value = false
     }

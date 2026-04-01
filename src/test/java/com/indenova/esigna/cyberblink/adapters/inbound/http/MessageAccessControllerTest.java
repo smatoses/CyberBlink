@@ -12,6 +12,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.Instant;
+import java.util.Base64;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -57,6 +58,12 @@ class MessageAccessControllerTest {
 
     @Test
     void postPrepare_returns200() throws Exception {
+        var accessKey = Base64.getUrlEncoder().withoutPadding().encodeToString(new byte[] {
+                1, 2, 3, 4, 5, 6, 7, 8,
+                9, 10, 11, 12, 13, 14, 15, 16,
+                17, 18, 19, 20, 21, 22, 23, 24,
+                25, 26, 27, 28, 29, 30, 31, 32
+        });
         var result = new PrepareMessageDeliveryUseCase.Result(
                 UUID.randomUUID(),
                 "ack-token",
@@ -66,7 +73,7 @@ class MessageAccessControllerTest {
 
         mockMvc.perform(post("/api/access/locator123/prepare")
                         .contentType("application/json")
-                        .content("{\"accessKey\":\"access-key\"}"))
+                        .content(String.format("{\"accessKey\":\"%s\"}", accessKey)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ackToken").value("ack-token"))
                 .andExpect(jsonPath("$.envelope.algorithm").value("AES/GCM/NoPadding"));

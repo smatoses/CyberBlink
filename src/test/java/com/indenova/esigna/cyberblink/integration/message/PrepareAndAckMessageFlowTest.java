@@ -14,6 +14,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.Base64;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
@@ -36,10 +38,16 @@ class PrepareAndAckMessageFlowTest {
 
     @Test
     void prepare_thenAck_consumesMessageAndBlocksReplay() throws Exception {
-        var key = "access-key";
+        var key = new byte[] {
+                1, 2, 3, 4, 5, 6, 7, 8,
+                9, 10, 11, 12, 13, 14, 15, 16,
+                17, 18, 19, 20, 21, 22, 23, 24,
+                25, 26, 27, 28, 29, 30, 31, 32
+        };
+        var accessKey = Base64.getUrlEncoder().withoutPadding().encodeToString(key);
         var record = MessageRecord.create(
                 "locator123",
-                PrepareMessageDeliveryUseCase.hashAccessKey(key.getBytes()),
+                PrepareMessageDeliveryUseCase.hashAccessKey(key),
                 "status123",
                 20,
                 "contents/2026/03/31/test.bin",
@@ -50,7 +58,7 @@ class PrepareAndAckMessageFlowTest {
 
         var prepareResult = mockMvc.perform(post("/api/access/locator123/prepare")
                         .contentType("application/json")
-                        .content("{\"accessKey\":\"access-key\"}"))
+                        .content(String.format("{\"accessKey\":\"%s\"}", accessKey)))
                 .andExpect(status().isOk())
                 .andReturn();
 

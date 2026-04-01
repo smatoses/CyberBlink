@@ -10,12 +10,22 @@ describe('SendMessageView', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    localStorage.removeItem('cyberblink-theme')
   })
 
   it('renders a textarea and a send button', () => {
     const wrapper = mount(SendMessageView)
     expect(wrapper.find('textarea').exists()).toBe(true)
     expect(wrapper.find('button[type="submit"]').exists()).toBe(true)
+  })
+
+  it('uses the light and dark logo assets for the active theme', () => {
+    const lightWrapper = mount(SendMessageView)
+    expect(lightWrapper.find('img').attributes('src')).toContain('logo_clear.png')
+
+    localStorage.setItem('cyberblink-theme', 'dark')
+    const darkWrapper = mount(SendMessageView)
+    expect(darkWrapper.find('img').attributes('src')).toContain('logo_dark.png')
   })
 
   it('send button is disabled when textarea is empty', () => {

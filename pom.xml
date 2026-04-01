@@ -160,7 +160,7 @@
 							<goal>copy-resources</goal>
 						</goals>
 						<configuration>
-							<outputDirectory>${project.build.outputDirectory}/public</outputDirectory>
+							<outputDirectory>${project.build.outputDirectory}/public/resources</outputDirectory>
 							<resources>
 								<resource>
 									<directory>${project.basedir}/webapp/resources</directory>

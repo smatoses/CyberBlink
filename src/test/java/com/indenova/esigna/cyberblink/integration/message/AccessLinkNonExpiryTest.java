@@ -9,6 +9,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -33,5 +34,19 @@ class AccessLinkNonExpiryTest {
 
         mockMvc.perform(get("/api/access/locator-non-expiry"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void browserAccessRoute_forwardsToSpaEntryPoint() throws Exception {
+        mockMvc.perform(get("/access/locator-non-expiry"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
+    void browserStatusRoute_forwardsToSpaEntryPoint() throws Exception {
+        mockMvc.perform(get("/status/status-token"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
     }
 }

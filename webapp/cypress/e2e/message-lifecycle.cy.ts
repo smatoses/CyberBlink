@@ -69,6 +69,6 @@ describe('message lifecycle', () => {
     }).as('getWarningBlocked')
     cy.visit(`/access/locator-123?retry=1#k=${accessKey}`)
     cy.wait('@getWarningBlocked')
-    cy.contains('Unexpected response: 404').should('be.visible')
+    cy.contains('Este enlace ya ha sido accedido o es incorrecto.').should('be.visible')
   })
 })

@@ -2,7 +2,7 @@
   <div class="app-container">
     <div class="app-logo">
       <img
-        :src="theme === 'light' ? '/resources/img/logo_clear.png' : '/resources/img/logo_dark.png'"
+        :src="logoSrc"
         alt="CyberBlink"
       />
     </div>
@@ -45,11 +45,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useTheme } from '@/app/theme/useTheme'
 import { createMessage, type CreateMessageResponse } from '@/services/messageApi'
 
 const { theme } = useTheme()
+const logoSrc = computed(() =>
+  theme.value === 'light' ? '/resources/img/logo_clear.png' : '/resources/img/logo_dark.png'
+)
 
 const text = ref('')
 const loading = ref(false)

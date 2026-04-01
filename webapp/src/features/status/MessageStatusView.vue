@@ -1,12 +1,12 @@
 <template>
   <div class="app-container immersive-page">
-    <div class="hero-panel status-hero">
+<!--     <div class="hero-panel status-hero">
       <p class="eyebrow">Estado del remitente</p>
       <h1>Comprueba si el mensaje sigue pendiente o ya fue consumido</h1>
       <p class="lead-copy">
         Este enlace no permite abrir el contenido. Solo muestra el estado de vida del mensaje y se actualiza automáticamente.
       </p>
-    </div>
+    </div> -->
 
     <div class="card story-card">
       <div v-if="loading && !status" class="status-block">Consultando estado…</div>

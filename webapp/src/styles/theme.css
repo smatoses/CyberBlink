@@ -10,7 +10,6 @@
   --color-accent: #133450;
   --color-accent-hover: #1a4570;
   --color-button-text: #ffffff;
-  --logo-filter: none;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   --glow: none;
 }
@@ -24,7 +23,6 @@
   --color-accent: #a5eff6;
   --color-accent-hover: #7de8f0;
   --color-button-text: #0a0f1e;
-  --logo-filter: drop-shadow(0 0 8px #a5eff6);
   --shadow: 0 0 16px rgba(165, 239, 246, 0.15);
   --glow: 0 0 6px #a5eff6, 0 0 12px rgba(165, 239, 246, 0.4);
 }
@@ -120,10 +118,15 @@ body {
 
 /* Logo */
 .app-logo {
-  max-width: 220px;
+  width: min(100%, 640px);
+  margin: 0 auto 1.5rem;
+}
+
+.app-logo img {
+  display: block;
+  width: 100%;
   height: auto;
-  filter: var(--logo-filter);
-  margin-bottom: 2rem;
+  object-fit: contain;
 }
 
 /* Card */

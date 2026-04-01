@@ -37,6 +37,23 @@ describe('MessageAccessView', () => {
     expect(wrapper.text()).toContain('cancelado sin consumir')
   })
 
+  it('shows a friendly message when the shared link is no longer available', async () => {
+    vi.mocked(messageApi.getAccessWarning).mockRejectedValue(Object.assign(new Error('Unexpected response: 404'), { status: 404 }))
+
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/access/:locator', component: MessageAccessView }],
+    })
+    await router.push('/access/locator123')
+    await router.isReady()
+
+    const wrapper = mount(MessageAccessView, { global: { plugins: [router] } })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Este enlace ya ha sido accedido o es incorrecto.')
+    expect(wrapper.text()).not.toContain('Unexpected response: 404')
+  })
+
   it('accepts, decrypts, and ACKs the message', async () => {
     vi.mocked(messageApi.getAccessWarning).mockResolvedValue({
       status: 'PENDING',

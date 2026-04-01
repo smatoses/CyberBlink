@@ -31,23 +31,35 @@ export interface MessageStatusResponse {
   errorCode?: string | null
 }
 
+export class HttpError extends Error {
+  readonly status: number
+
+  constructor(status: number) {
+    super(`Unexpected response: ${status}`)
+    this.status = status
+    this.name = 'HttpError'
+  }
+}
+
+function assertOk(response: Response): void {
+  if (!response.ok) {
+    throw new HttpError(response.status)
+  }
+}
+
 export async function createMessage(text: string): Promise<CreateMessageResponse> {
   const response = await fetch('/api/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     body: text,
   })
-  if (!response.ok) {
-    throw new Error(`Unexpected response: ${response.status}`)
-  }
+  assertOk(response)
   return response.json() as Promise<CreateMessageResponse>
 }
 
 export async function getAccessWarning(locator: string): Promise<AccessWarningResponse> {
   const response = await fetch(`/api/access/${locator}`)
-  if (!response.ok) {
-    throw new Error(`Unexpected response: ${response.status}`)
-  }
+  assertOk(response)
   return response.json() as Promise<AccessWarningResponse>
 }
 
@@ -57,9 +69,7 @@ export async function prepareMessageDelivery(locator: string, accessKey: string)
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ accessKey }),
   })
-  if (!response.ok) {
-    throw new Error(`Unexpected response: ${response.status}`)
-  }
+  assertOk(response)
   return response.json() as Promise<PrepareDeliveryResponse>
 }
 
@@ -69,15 +79,11 @@ export async function acknowledgeMessageDelivery(locator: string, deliveryId: st
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ deliveryId, ackToken }),
   })
-  if (!response.ok) {
-    throw new Error(`Unexpected response: ${response.status}`)
-  }
+  assertOk(response)
 }
 
 export async function getMessageStatus(statusToken: string): Promise<MessageStatusResponse> {
   const response = await fetch(`/api/messages/status/${statusToken}`)
-  if (!response.ok) {
-    throw new Error(`Unexpected response: ${response.status}`)
-  }
+  assertOk(response)
   return response.json() as Promise<MessageStatusResponse>
 }

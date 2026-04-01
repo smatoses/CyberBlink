@@ -1,12 +1,12 @@
 <template>
   <div class="app-container immersive-page">
-    <div class="hero-panel access-hero">
+<!--     <div class="hero-panel access-hero">
       <p class="eyebrow">Acceso de un solo uso</p>
       <h1>Revisa la advertencia antes de abrir el mensaje</h1>
       <p class="lead-copy">
         El enlace puede abrirse sin consumirlo. Si decides continuar, el contenido se descifra en tu navegador y se destruye tras confirmar la recepción.
       </p>
-    </div>
+    </div> -->
 
     <div class="card story-card">
       <div v-if="loading && !warning" class="status-block">Cargando advertencia…</div>

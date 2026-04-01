@@ -46,7 +46,9 @@ public class PrepareMessageDeliveryUseCase {
         MessageRecord record = messageRepository.findByAccessLocator(command.locator())
                 .orElseThrow(() -> new IllegalArgumentException("Unknown access locator"));
 
-        if (!record.getAccessKeyVerifier().equals(hashAccessKey(command.accessKey().getBytes(StandardCharsets.UTF_8)))) {
+        byte[] accessKeyBytes = decodeAccessKey(command.accessKey());
+
+        if (!record.getAccessKeyVerifier().equals(hashAccessKey(accessKeyBytes))) {
             throw new IllegalArgumentException("Invalid access key");
         }
 
@@ -105,6 +107,14 @@ public class PrepareMessageDeliveryUseCase {
             return Base64.getEncoder().encodeToString(digest);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("Cannot hash ack token", e);
+        }
+    }
+
+    private byte[] decodeAccessKey(String accessKey) {
+        try {
+            return Base64.getUrlDecoder().decode(accessKey);
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException("Invalid access key", exception);
         }
     }
 
