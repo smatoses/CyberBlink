@@ -3,6 +3,7 @@ import { ref } from 'vue'
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'cyberblink-theme'
+let sharedTheme: ReturnType<typeof ref<Theme>> | null = null
 
 /**
  * T015/T016 – Theme management composable (FR-015, FR-016, SC-006).
@@ -10,13 +11,15 @@ const STORAGE_KEY = 'cyberblink-theme'
  * and persists every change back to localStorage.
  */
 export function useTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
-  const initial: Theme = stored === 'dark' ? 'dark' : 'light'
+  if (!sharedTheme) {
+    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
+    const initial: Theme = stored === 'dark' ? 'dark' : 'light'
 
-  const theme = ref<Theme>(initial)
+    sharedTheme = ref<Theme>(initial)
+    applyTheme(initial)
+  }
 
-  // Apply immediately
-  applyTheme(initial)
+  const theme = sharedTheme
 
   function toggleTheme() {
     const next: Theme = theme.value === 'light' ? 'dark' : 'light'
@@ -32,6 +35,10 @@ export function useTheme() {
   }
 
   return { theme, toggleTheme, setTheme }
+}
+
+export function __resetThemeForTests() {
+  sharedTheme = null
 }
 
 function applyTheme(value: Theme) {

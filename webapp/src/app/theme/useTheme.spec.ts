@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { useTheme } from '@/app/theme/useTheme'
+import { __resetThemeForTests, useTheme } from '@/app/theme/useTheme'
 
 /**
  * T010 – Failing tests for theme persistence (FR-015, FR-016, SC-006).
@@ -8,11 +8,13 @@ describe('useTheme', () => {
   beforeEach(() => {
     localStorage.clear()
     document.documentElement.removeAttribute('data-theme')
+    __resetThemeForTests()
   })
 
   afterEach(() => {
     localStorage.clear()
     document.documentElement.removeAttribute('data-theme')
+    __resetThemeForTests()
   })
 
   it('defaults to light theme when no preference is stored', () => {
